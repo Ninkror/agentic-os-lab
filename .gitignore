@@ -5,6 +5,8 @@ var/
 runtime/
 node_modules/
 dist/
+!/client/dist/
+!/client/dist/**/*.js
 build/
 *.egg-info/
 __pycache__/
@@ -17,7 +19,8 @@ __pycache__/
 
 # Machine overrides and credentials
 /config/*
-!/config/agentic.example.toml
+!/config/agentic.toml
+!/config/secrets.env.example
 .env*
 *.env
 *.pem
