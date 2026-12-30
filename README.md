@@ -8,13 +8,15 @@
 
 ### 无障碍
 
-<!-- VIDEO_01_NO_OBSTACLE -->
-> 🎬 视频预留位 ①　抓起红色木块放到黄色区域（无障碍物）
+[![无障碍演示，机器人与红色木块之间的路径畅通](docs/videos/no-obstacle.jpg)](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/no-obstacle.mp4)
+
+[▶ 无障碍抓取与放置（01:04）](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/no-obstacle.mp4)
 
 ### 有障碍
 
-<!-- VIDEO_02_WITH_OBSTACLE -->
-> 🎬 视频预留位 ②　抓起红色木块放到黄色区域（有障碍物）
+[![有障碍演示，机器人与红色木块之间放有黑色障碍物](docs/videos/with-obstacle.jpg)](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/with-obstacle.mp4)
+
+[▶ 绕障抓取与放置（01:01）](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/with-obstacle.mp4)
 
 ## 软硬件要求
 
