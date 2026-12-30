@@ -8,15 +8,11 @@
 
 ### 无障碍
 
-[![无障碍演示，机器人与红色木块之间的路径畅通](docs/videos/no-obstacle.jpg)](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/no-obstacle.mp4)
-
-[▶ 无障碍抓取与放置（01:04）](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/no-obstacle.mp4)
+https://github.com/user-attachments/assets/232ce738-8f04-495d-a512-1e603fdc0d44
 
 ### 有障碍
 
-[![有障碍演示，机器人与红色木块之间放有黑色障碍物](docs/videos/with-obstacle.jpg)](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/with-obstacle.mp4)
-
-[▶ 绕障抓取与放置（01:01）](https://raw.githubusercontent.com/Ninkror/agentic-os-lab/main/docs/videos/with-obstacle.mp4)
+https://github.com/user-attachments/assets/eba4f5d5-9dcd-4814-9957-c65a2fbeb6fe
 
 ## 软硬件要求
 
