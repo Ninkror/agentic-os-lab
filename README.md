@@ -26,8 +26,6 @@
 
 ## 已有 App
 
-[Skill](skills/) 提供接口说明和调用规则。5 个 SDK Skill 分别介绍任务脚本（`core`）、机器人控制（`robot`）、主机信息与等待（`system`）、文本推理（`llm`）和显式记忆（`memory`）。另有 6 个 App Skill，与下表一一对应。
-
 | App | 功能 | Skill |
 | --- | --- | --- |
 | [default_pose](apps/default_pose/) | 设置机械臂和夹爪的设备默认姿态 | [使用说明](skills/app/default_pose/SKILL.md) |
@@ -37,7 +35,7 @@
 | [pick_block](apps/pick_block/) | 根据定位结果规划接近位置、微调底盘并抓取 | [使用说明](skills/app/pick_block/SKILL.md) |
 | [place_block](apps/place_block/) | 在区域内选择可达落点，放下后收回机械臂 | [使用说明](skills/app/place_block/SKILL.md) |
 
-## 快速开始
+## 快速部署
 
 在 Ubuntu 上安装依赖并克隆仓库。安装脚本会在仓库内创建 Python 虚拟环境，下载 Node.js 并安装客户端依赖。Python 直接运行 `agentic/` 下的源码，客户端已编译。
 
@@ -50,10 +48,4 @@ bash install.sh
 
 在 `config/agentic.toml` 中填写 `[llm]` 下的 `base_url` 和 `model`。密钥填入安装时生成的 `config/secrets.env`，也可以通过环境变量 `AGENTIC_LLM_API_KEY` 提供。
 
-先用 `plan` 生成脚本，检查规划结果。此命令不执行机器人动作。
-
-```bash
-./bin/agentic plan "抓起红色木块放到黄色区域"
-```
-
-**实机配置默认启用 ROS 运动，关闭了逐次动作确认。** 请先核对设备标定和运动许可，确保机器人上的 ROS 服务已启动。绕障实验还需要激光雷达和 `orbit_navigation` 服务。准备好后，运行 `./bin/agentic` 进入交互客户端。
+使用 `./bin/agentic chat` 进入对话模式
