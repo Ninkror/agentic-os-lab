@@ -1,0 +1,31 @@
+# Local installation and generated files
+.venv/
+venv/
+var/
+runtime/
+node_modules/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.log
+*.whl
+
+# Machine overrides and credentials
+/config/*
+!/config/agentic.example.toml
+.env*
+*.env
+*.pem
+*.key
+*.token
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

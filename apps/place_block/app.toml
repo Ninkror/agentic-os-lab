@@ -1,0 +1,86 @@
+id = "place_block"
+description = "在已定位区域内选择可达落点。plan 可用历史参考规划接近，execute 需当前观测。释放后机械臂回默认姿态，夹爪保持张开。"
+parameters = ["region"]
+optional_parameters = ["grasp", "mode", "pitch_deg", "adjust_base", "navigation"]
+[parameter_defaults]
+mode = "execute"
+adjust_base = true
+navigation = true
+
+[config]
+base_adjust_m = 0.08
+base_adjust_target_x_m = 0.2
+block_size_m = 0.03
+release_clearance_m = 0.005
+edge_margin_m = 0.005
+# Block center minus tool tip, in arm base axes (m).
+held_center_offset_x_m = 0.0
+held_center_offset_y_m = 0.0
+held_center_offset_z_m = 0.0
+pitch_min_deg = 0.0
+pitch_max_deg = 85.0
+pitch_step_deg = 15.0
+landing_candidates = 5
+release_opening = 1.0
+arm_duration_s = 0.0
+gripper_duration_s = 0.0
+
+[config_schema.base_adjust_m]
+type = "number"
+minimum = 0
+
+[config_schema.base_adjust_target_x_m]
+type = "number"
+minimum = 0
+
+[config_schema.block_size_m]
+type = "number"
+minimum = 0
+
+[config_schema.release_clearance_m]
+type = "number"
+minimum = 0
+
+[config_schema.edge_margin_m]
+type = "number"
+minimum = 0
+
+[config_schema.held_center_offset_x_m]
+type = "number"
+
+[config_schema.held_center_offset_y_m]
+type = "number"
+
+[config_schema.held_center_offset_z_m]
+type = "number"
+
+[config_schema.pitch_min_deg]
+type = "number"
+
+[config_schema.pitch_max_deg]
+type = "number"
+
+[config_schema.pitch_step_deg]
+type = "number"
+minimum = 0
+
+[config_schema.landing_candidates]
+type = "integer"
+minimum = 1
+
+[config_schema.release_opening]
+type = "number"
+minimum = 0
+maximum = 1
+
+[config_schema.arm_duration_s]
+type = "number"
+minimum = 0
+
+[config_schema.gripper_duration_s]
+type = "number"
+minimum = 0
+
+[resource_scopes]
+mobile_execution = [{name="robot.arm", mode="exclusive"}, {name="robot.gripper", mode="exclusive"}, {name="robot.base", mode="exclusive"}]
+execution = [{name="robot.arm", mode="exclusive"}, {name="robot.gripper", mode="exclusive"}, {name="robot.base", mode="shared"}, {name="robot.lidar", mode="shared"}]

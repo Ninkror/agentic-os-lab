@@ -1,0 +1,9 @@
+id = "default_pose"
+description = "设置设备默认姿态，包含夹爪 500 脉冲。恢复任务开始时的状态需使用记录的反馈。"
+parameters = []
+[config]
+duration_s = 0.0
+
+[config_schema.duration_s]
+type = "number"
+minimum = 0

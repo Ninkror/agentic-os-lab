@@ -1,0 +1,49 @@
+id = "locate_block"
+description = "从观测或当前视野定位彩色方块，按平面距离返回候选和最近目标。无运动。"
+parameters = []
+optional_parameters = ["color", "observation"]
+
+[parameter_defaults]
+color = "red"
+
+[config]
+minimum_points = 200
+voxel_m = 0.008
+block_min_size_m = 0.005
+block_max_size_m = 0.085
+color_min_saturation = 0.35
+color_min_value = 0.19607843137254902
+merge_radius_m = 0.03
+
+[config_schema.minimum_points]
+type = "integer"
+minimum = 1
+
+[config_schema.voxel_m]
+type = "number"
+minimum = 0.0001
+
+[config_schema.block_min_size_m]
+type = "number"
+minimum = 0
+
+[config_schema.block_max_size_m]
+type = "number"
+minimum = 0
+
+[config_schema.color_min_saturation]
+type = "number"
+minimum = 0
+maximum = 1
+
+[config_schema.color_min_value]
+type = "number"
+minimum = 0
+maximum = 1
+
+[config_schema.merge_radius_m]
+type = "number"
+minimum = 0.0001
+
+[resource_scopes]
+observation = [{name="robot.arm", mode="shared"}, {name="robot.gripper", mode="shared"}, {name="robot.base", mode="shared"}, {name="robot.camera", mode="shared"}]

@@ -1,0 +1,122 @@
+id = "look_around"
+description = "采集相机视点。默认每个方位依次看近、中、远。搜索用 plan、step、finish，逐次分析 last_view，找齐后提前结束。execute 采集全部视点。"
+parameters = []
+optional_parameters = ["mode", "restore", "turning", "point_cloud", "plan_id", "angles_deg", "ranges"]
+
+[parameter_defaults]
+mode = "execute"
+restore = true
+turning = "arm"
+point_cloud = true
+ranges = ["near", "middle", "far"]
+
+[config]
+near_joint1_pulse = 500
+near_joint2_pulse = 427
+near_joint3_pulse = 340
+near_joint4_pulse = 65
+near_joint5_pulse = 500
+middle_joint1_pulse = 500
+middle_joint2_pulse = 561
+middle_joint3_pulse = 163
+middle_joint4_pulse = 253
+middle_joint5_pulse = 500
+far_joint1_pulse = 500
+far_joint2_pulse = 395
+far_joint3_pulse = 66
+far_joint4_pulse = 662
+far_joint5_pulse = 500
+yaw_delta_pulse = 80
+duration_s = 0.0 # automatic duration from measured joint travel
+settle_s = 0.3
+
+[config_schema.near_joint1_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.near_joint2_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.near_joint3_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.near_joint4_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.near_joint5_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.middle_joint1_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.middle_joint2_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.middle_joint3_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.middle_joint4_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.middle_joint5_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.far_joint1_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.far_joint2_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.far_joint3_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.far_joint4_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.far_joint5_pulse]
+type = "integer"
+minimum = 0
+maximum = 1000
+
+[config_schema.yaw_delta_pulse]
+type = "integer"
+minimum = 1
+
+[config_schema.duration_s]
+type = "number"
+minimum = 0
+
+[config_schema.settle_s]
+type = "number"
+minimum = 0
+
+[resource_scopes]
+mobile_execution = [{name="robot.arm", mode="exclusive"}, {name="robot.base", mode="exclusive"}, {name="robot.camera", mode="shared"}]
+execution = [{name="robot.arm", mode="exclusive"}, {name="robot.base", mode="shared"}, {name="robot.camera", mode="shared"}]

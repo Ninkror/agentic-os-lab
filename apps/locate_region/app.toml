@@ -1,0 +1,49 @@
+id = "locate_region"
+description = "从观测或当前视野定位黄色连通区域。recall 读取本任务首次带位姿的参考，仅供接近规划。"
+parameters = []
+optional_parameters = ["color", "frame", "observation", "mode"]
+
+[parameter_defaults]
+color = "yellow"
+frame = "base"
+mode = "observe"
+
+[config]
+hue_min_deg = 35.0
+hue_max_deg = 80.0
+min_saturation = 0.35
+min_value = 0.2
+voxel_m = 0.015
+minimum_points = 30
+base_z_min_m = -0.10
+base_z_max_m = 0.08
+
+[config_schema.hue_min_deg]
+type = "number"
+minimum = 0
+maximum = 360
+[config_schema.hue_max_deg]
+type = "number"
+minimum = 0
+maximum = 360
+[config_schema.min_saturation]
+type = "number"
+minimum = 0
+maximum = 1
+[config_schema.min_value]
+type = "number"
+minimum = 0
+maximum = 1
+[config_schema.voxel_m]
+type = "number"
+minimum = 0
+[config_schema.minimum_points]
+type = "integer"
+minimum = 1
+[config_schema.base_z_min_m]
+type = "number"
+[config_schema.base_z_max_m]
+type = "number"
+
+[resource_scopes]
+observation = [{ name="robot.arm", mode="shared" }, { name="robot.gripper", mode="shared" }, { name="robot.base", mode="shared" }, { name="robot.camera", mode="shared" }]

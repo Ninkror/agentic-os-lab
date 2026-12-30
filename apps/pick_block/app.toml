@@ -1,0 +1,80 @@
+id = "pick_block"
+description = "根据定位结果规划或抓取。plan 返回可抓、待微调或需接近。默认抬升后保持夹紧回到搬运姿态。底盘微调后需重新定位。"
+parameters = ["target"]
+optional_parameters = ["mode", "adjust_base", "lift_m", "pitch_deg", "navigation"]
+
+[parameter_defaults]
+mode = "execute"
+adjust_base = true
+navigation = true
+
+[config]
+approach_x_m = 0.18
+base_adjust_m = 0.12
+base_adjust_target_x_m = 0.15
+base_center_tolerance_m = 0.025
+grasp_depth_m = 0.01
+grasp_offset_x_m = 0.02
+grasp_offset_y_m = 0.0
+grasp_offset_z_m = -0.01
+lift_m = 0.05
+pitch_min_deg = 0.0
+pitch_max_deg = 85.0
+pitch_step_deg = 15.0
+arm_duration_s = 0.0 # automatic duration from measured joint travel
+gripper_duration_s = 0.0 # automatic duration from measured joint travel
+
+[config_schema.approach_x_m]
+type = "number"
+minimum = 0
+
+[config_schema.base_adjust_m]
+type = "number"
+minimum = 0
+
+[config_schema.base_adjust_target_x_m]
+type = "number"
+minimum = 0
+
+[config_schema.base_center_tolerance_m]
+type = "number"
+minimum = 0
+
+[config_schema.grasp_depth_m]
+type = "number"
+minimum = 0
+
+[config_schema.grasp_offset_x_m]
+type = "number"
+
+[config_schema.grasp_offset_y_m]
+type = "number"
+
+[config_schema.grasp_offset_z_m]
+type = "number"
+
+[config_schema.lift_m]
+type = "number"
+minimum = 0
+
+[config_schema.pitch_min_deg]
+type = "number"
+
+[config_schema.pitch_max_deg]
+type = "number"
+
+[config_schema.pitch_step_deg]
+type = "number"
+minimum = 0
+
+[config_schema.arm_duration_s]
+type = "number"
+minimum = 0
+
+[config_schema.gripper_duration_s]
+type = "number"
+minimum = 0
+
+[resource_scopes]
+mobile_execution = [{name="robot.arm", mode="exclusive"}, {name="robot.gripper", mode="exclusive"}, {name="robot.base", mode="exclusive"}]
+execution = [{name="robot.arm", mode="exclusive"}, {name="robot.gripper", mode="exclusive"}, {name="robot.base", mode="shared"}, {name="robot.lidar", mode="shared"}]
